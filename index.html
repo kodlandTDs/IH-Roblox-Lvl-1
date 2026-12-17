@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roblox Game Developer · Internal Hiring Training (Draft v4)</title>
+<style>
+:root{
+  --bg:#0a100c; --bg2:#0f1711; --card:#121b14; --card2:#17231a;
+  --line:#22382a; --line2:#2d4a36;
+  --lime:#c8ff3a; --lime-d:#a6d92a; --pink:#ff3d8a; --purple:#7d5cff;
+  --ink:#e9f6e2; --mut:#8ba592; --red-bg:#2a0f1e; --purple-bg:#171327; --lime-bg:#14210f;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:radial-gradient(1200px 500px at 50% -10%,#1d3a12 0%,transparent 60%),var(--bg);color:var(--ink);line-height:1.6;min-height:100vh}
+a{color:var(--lime)}
+
+/* ---------- Top bar ---------- */
+.top{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 24px;background:rgba(10,16,12,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.wm{font-weight:900;font-size:1.25rem;color:var(--lime);letter-spacing:-.02em}
+.sep{width:1px;height:18px;background:var(--line2)}
+.prod{color:var(--pink);font-weight:700;font-size:.92rem}
+.badge{background:var(--lime);color:#0a100c;font-weight:800;font-size:.7rem;padding:2px 9px;border-radius:999px;letter-spacing:.03em}
+.back{background:var(--card2);border:1px solid var(--line2);color:var(--ink);border-radius:10px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer}
+.back:hover{border-color:var(--lime);color:var(--lime)}
+
+main{max-width:960px;margin:0 auto;padding:34px 22px 90px}
+.view{display:none}
+.view.active{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ---------- Hero & hub ---------- */
+.hero{position:relative;text-align:center;padding:30px 10px 10px;overflow:hidden}
+.hero h1{font-size:2.3rem;line-height:1.15;font-weight:900;margin:0 0 12px;letter-spacing:-.02em}
+.pill{display:inline-block;background:var(--lime);color:#0a100c;border-radius:14px;padding:0 14px;transform:rotate(-1.5deg)}
+.hero p{color:var(--mut);max-width:620px;margin:0 auto}
+.float{position:absolute;font-size:26px;opacity:.5;animation:fl 6s ease-in-out infinite;pointer-events:none}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.tag-top{display:inline-block;background:var(--card2);border:1px solid var(--line2);border-radius:999px;padding:4px 14px;font-size:.78rem;font-weight:700;color:var(--lime);letter-spacing:.06em;text-transform:uppercase;margin-bottom:14px}
+
+.hub{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:26px}
+.hub button{all:unset;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 20px;display:flex;flex-direction:column;gap:6px;transition:border-color .2s,transform .2s}
+.hub button:hover:not(:disabled){border-color:var(--lime);transform:translateY(-3px)}
+.hub button:disabled{opacity:.45;cursor:not-allowed}
+.hub .ic{font-size:30px}
+.hub .t{font-size:1.1rem;font-weight:800}
+.hub .d{font-size:.88rem;color:var(--mut)}
+.hub .st{margin-top:auto;padding-top:10px;font-size:.8rem;font-weight:800;color:var(--lime);letter-spacing:.04em;text-transform:uppercase}
+.hub .st.lock{color:var(--mut)}
+.hub .st.done{color:var(--lime)}
+
+/* ---------- Module page ---------- */
+.eyebrow{color:var(--lime);font-size:.76rem;letter-spacing:.14em;font-weight:800;text-transform:uppercase;margin-bottom:6px}
+h1.title{font-size:2.1rem;font-weight:900;margin:0 0 14px;letter-spacing:-.02em;line-height:1.2}
+.callout{border-left:4px solid var(--purple);background:var(--purple-bg);border-radius:12px;padding:14px 18px;margin:14px 0}
+.callout b{color:var(--ink)}
+.callout.warn{border-left-color:var(--pink);background:var(--red-bg)}
+.callout.ok{border-left-color:var(--lime);background:var(--lime-bg)}
+.sec{margin:30px 0 12px;display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.12rem}
+.sec::after{content:"";flex:1;height:1px;background:var(--line2)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:14px;transition:border-color .2s}
+.card:hover{border-color:var(--line2)}
+.card h3{margin:0 0 8px;font-size:1.02rem;font-weight:800}
+.hint{font-size:.84rem;color:var(--mut);margin:-2px 0 12px}
+.muted{color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--card2);border:1px solid var(--line2);border-radius:999px;padding:5px 13px;font-size:.9rem;font-weight:600}
+.tag{font-size:.7rem;background:var(--lime);color:#0a100c;border-radius:6px;padding:1px 7px;margin-left:4px;vertical-align:middle;white-space:nowrap;font-weight:800}
+.tag.warn{background:var(--pink);color:#fff}
+
+/* seg toggles */
+.seg{display:inline-flex;background:var(--card2);border:1px solid var(--line2);border-radius:999px;padding:4px;margin-bottom:14px}
+.seg button{background:none;border:0;color:var(--mut);padding:8px 16px;border-radius:999px;cursor:pointer;font:inherit;font-weight:700;font-size:.9rem}
+.seg button.on{background:var(--lime);color:#0a100c}
+
+table{width:100%;border-collapse:collapse;font-size:.93rem}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mut);font-weight:700;width:38%}
+.hidden{display:none !important}
+
+/* flip cards */
+.flip{perspective:900px;cursor:pointer;height:132px}
+.flip-in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flip.open .flip-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;padding:14px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;border:1px solid var(--line2)}
+.front{background:var(--card2);font-weight:800}
+.back{background:#1d3517;color:#f1ffe0;transform:rotateY(180deg);font-size:.9rem;font-weight:500}
+.flip:focus-visible{outline:2px solid var(--lime);outline-offset:4px;border-radius:14px}
+
+/* details (accordion) */
+details{background:var(--card2);border:1px solid var(--line2);border-radius:14px;padding:12px 16px;margin:8px 0}
+details[open]{border-color:var(--lime)}
+summary{cursor:pointer;font-weight:800;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▸ ";color:var(--lime)}
+details[open] summary::before{content:"▾ "}
+details .body{margin-top:10px;color:#d6ead0}
+
+/* code blocks */
+.codeblk{background:#0c1510;border:1px solid var(--line2);border-radius:14px;overflow:hidden;margin:10px 0}
+.codeblk .lbl{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);padding:8px 14px;border-bottom:1px solid var(--line);font-weight:800}
+.codeblk pre{margin:0;padding:12px 14px;overflow:auto;font-size:.88rem;color:#e6f3da}
+code{font-family:ui-monospace,Menlo,Consolas,monospace}
+.cm{color:#7f9a86}
+.kw{color:var(--pink)}
+.fn{color:var(--lime)}
+.str{color:#9be7ff}
+
+/* tabs */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{background:var(--card2);border:1px solid var(--line2);border-radius:10px;padding:8px 13px;cursor:pointer;font:inherit;font-size:.9rem;color:var(--ink);font-weight:700}
+.tabs button.on{background:var(--lime);color:#0a100c;border-color:var(--lime)}
+.tabpanel{display:none}
+.tabpanel.on{display:block}
+
+/* timeline (history / lua) */
+.tl{position:relative;margin:8px 0 4px;padding-left:20px;border-left:2px solid var(--line2)}
+.tl .it{position:relative;margin:0 0 14px 6px}
+.tl .it::before{content:"";position:absolute;left:-29px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 4px rgba(200,255,58,.15)}
+.tl .yr{font-weight:900;color:var(--lime)}
+
+/* checklist */
+.check label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;cursor:pointer;border-bottom:1px dashed var(--line)}
+.check label:last-child{border-bottom:0}
+.check input{margin-top:5px;transform:scale(1.15);accent-color:var(--lime)}
+.checked{text-decoration:line-through;color:var(--mut)}
+
+/* timeline bar */
+.bar{display:flex;height:58px;border-radius:14px;overflow:hidden;margin:8px 0 12px;gap:3px}
+.bar button{border:0;cursor:pointer;color:#0a100c;font-weight:900;font-size:.8rem;padding:2px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:inherit;transition:filter .2s}
+.bar button:hover{filter:brightness(1.1)}
+.bar button.sel{outline:3px solid #fff;outline-offset:-3px}
+.panel{background:var(--card2);border:1px solid var(--line2);border-radius:14px;padding:16px 18px;margin-top:10px}
+.panel ul{margin:8px 0 0;padding:0;list-style:none}
+.panel li{margin-bottom:9px;padding-left:0}
+.panel .t{display:inline-block;min-width:46px;color:var(--lime);font-weight:900}
+
+/* stepper */
+.stepper .slide{display:none}
+.stepper .slide.on{display:block}
+.num{display:inline-flex;align-items:center;justify-content:center;background:var(--lime);color:#0a100c;border-radius:999px;padding:2px 12px;font-weight:900;font-size:.8rem;letter-spacing:.04em}
+.stepper figure{margin:14px 0 0;text-align:center}
+.stepper img{max-width:100%;border-radius:12px;border:1px solid var(--line2);background:#fff}
+.stepper figcaption{font-size:.84rem;color:var(--mut);margin-top:8px}
+.dots{display:flex;gap:7px;justify-content:center;margin:14px 0 6px}
+.dots span{width:9px;height:9px;border-radius:50%;background:var(--line2);cursor:pointer}
+.dots span.on{background:var(--lime)}
+.kbd{background:var(--card2);border:1px solid var(--line2);border-bottom-width:2px;border-radius:6px;padding:0 6px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85rem;color:var(--ink)}
+
+/* video */
+.vbox{background:#000;border:1px solid var(--line2);border-radius:16px;overflow:hidden;margin:10px 0}
+.vbox video{display:block;width:100%;max-height:520px;background:#000}
+.vnote{background:var(--card2);border:1px solid var(--line2);border-radius:14px;padding:12px 16px;font-size:.9rem;color:#d6ead0;margin-top:10px}
+.vnote b{color:var(--lime)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:6px;background:var(--lime);color:#0a100c;border:0;border-radius:12px;padding:11px 18px;font-weight:900;cursor:pointer;font:inherit;text-decoration:none}
+.btn:hover{background:#d7ff6a}
+.btn.ghost{background:var(--card2);color:var(--ink);border:1px solid var(--line2)}
+.btn.ghost:hover{border-color:var(--lime);color:var(--lime)}
+.btn:disabled{opacity:.35;cursor:default}
+.navrow{display:flex;justify-content:space-between;gap:10px;margin-top:12px;flex-wrap:wrap}
+
+/* DST */
+.dst-step{display:grid;grid-template-columns:1fr 230px;gap:18px;align-items:start;border-top:1px solid var(--line);padding:16px 0}
+.dst-step:first-of-type{border-top:0;padding-top:4px}
+.dst-step img{width:100%;border-radius:12px;border:1px solid var(--line2);background:#fff}
+.dst-step .ex{font-size:.78rem;color:var(--mut);margin-top:6px}
+.dst-step p{margin:6px 0 0}
+
+/* quiz */
+.quiz{border-top:3px solid var(--lime);margin-top:30px}
+.quiz .head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.q{border-bottom:1px solid var(--line);padding:14px 0}
+.q:last-of-type{border-bottom:0}
+.q p{margin:0 0 8px;font-weight:700}
+.q label{display:block;padding:8px 12px;margin:4px 0;border:1px solid var(--line);border-radius:12px;cursor:pointer;background:#0d1610}
+.q label:hover{border-color:var(--line2)}
+.q label.right{border-color:var(--lime);background:var(--lime-bg);color:#e8ffc2}
+.q label.wrong{border-color:var(--pink);background:var(--red-bg)}
+.q input{accent-color:var(--lime);margin-right:8px}
+.qres{margin-top:14px;padding:13px 16px;border-radius:12px;font-weight:700}
+.qres.pass{background:var(--lime-bg);border:1px solid var(--lime);color:#e8ffc2}
+.qres.fail{background:var(--red-bg);border:1px solid var(--pink);color:#ffd6e6}
+
+.src{font-size:.8rem;color:var(--mut);margin-top:12px}
+.src a{color:var(--lime)}
+.dst-note{background:var(--red-bg);border-left:4px solid var(--pink);border-radius:12px;padding:12px 16px;margin:12px 0;font-size:.92rem}
+
+@media (max-width:760px){
+  .hero h1{font-size:1.7rem}
+  h1.title{font-size:1.6rem}
+  .dst-step{grid-template-columns:1fr}
+  .top{padding:12px 16px}
+  .prod{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <span class="wm">kodland</span>
+    <span class="sep"></span>
+    <span class="prod">Roblox Training · Internal Hiring</span>
+    <span class="badge">DRAFT v4</span>
+  </div>
+  <button class="back hidden" id="backBtn">← Module</button>
+</header>
+
+<main>
+
+<!-- ================= HUB ================= -->
+<section class="view active" id="hub">
+  <div class="hero">
+    <span class="float" style="left:6%;top:6%">🚀</span>
+    <span class="float" style="right:8%;top:10%;animation-delay:1s">🧱</span>
+    <span class="float" style="left:14%;bottom:4%;animation-delay:2s">🎮</span>
+    <span class="float" style="right:14%;bottom:6%;animation-delay:3s">💰</span>
+    <div class="tag-top">🎮 Tutor Training · Roblox Game Developer</div>
+    <h1>Learn the course, <span class="pill">then start teaching</span></h1>
+    <p>Each module ends with a quiz. Pass the quiz to unlock the next module.</p>
+  </div>
+
+  <div class="hub">
+    <button data-go="m1"><span class="ic">🎮</span><span class="t">Module 1</span><span class="d">About the Roblox course: history, two lines, and the learning path.</span><span class="st" id="st-m1">Start →</span></button>
+    <button data-go="m2" data-gate="q1"><span class="ic">⚙️</span><span class="t">Module 2</span><span class="d">Technical aspects: devices, Roblox Studio, and Lua basics.</span><span class="st" id="st-m2"></span></button>
+    <button data-go="m3" data-gate="q2"><span class="ic">🚀</span><span class="t">Module 3</span><span class="d">First lesson: class plan, key steps, and preparation.</span><span class="st" id="st-m3"></span></button>
+    <button data-go="dst" data-gate="q3"><span class="ic">🧪</span><span class="t">DST Card</span><span class="d">Tutor test assignment: steps, examples, and submission.</span><span class="st" id="st-dst"></span></button>
+  </div>
+</section>
+
+<!-- ================= MODULE 1 ================= -->
+<section class="view" id="m1">
+  <div class="eyebrow">Module 1 of 3</div>
+  <h1 class="title">🎮 About the Roblox course</h1>
+  <div class="callout"><b>Goal:</b> tutors understand what this course is, where it came from, and what students learn.</div>
+
+  <div class="sec">📦 What is the course?</div>
+  <div class="card">
+    <p style="margin-top:0">Students build their own 3D game in Roblox Studio. They start with locations and models, add scripts, and at the end of the course publish the game they made.</p>
+    <div class="chips">
+      <span class="chip">🏗️ Game design</span><span class="chip">🧱 3D models</span><span class="chip">🧠 Lua (Luau)</span><span class="chip">💰 Monetisation</span><span class="chip">🚀 Publishing</span>
+    </div>
+  </div>
+
+  <div class="sec">🔄 Old vs new curriculum (10–12)</div>
+  <div class="card">
+    <table>
+      <tr><th>Programming focus</th><td>Old: advanced Lua with many scripts · New: a strong foundation in basic Lua</td></tr>
+      <tr><th>Assignments</th><td>Old: often seen as hard · New: designed for ages 10–12</td></tr>
+      <tr><th>Big project</th><td>Old: Detective game, took 3 modules of long scripts · New: Adventure game</td></tr>
+      <tr><th>Monetisation</th><td>Old: basics only · New: all monetisation options</td></tr>
+      <tr><th>Module 1 story</th><td>Old: surviving zombies on a small map · New: saving the world from global warming</td></tr>
+    </table>
+    <div class="callout ok" style="margin-bottom:0"><b>Why it changed:</b> students often did not understand why they were on the zombie map, and the old Module 2 took too long because one lesson covered many topics. Now each lesson focuses on one topic.</div>
+  </div>
+
+  <div class="sec">🧭 Two course lines</div>
+  <div class="card">
+    <div class="seg" id="lineToggle">
+      <button class="on" data-line="89">Ages 8–9</button>
+      <button data-line="1012">Ages 10–12</button>
+    </div>
+    <table data-tbl="89">
+      <tr><th>Group class length</th><td>60 minutes</td></tr>
+      <tr><th>Max. students per group</th><td>8</td></tr>
+      <tr><th>Programming focus</th><td>Basics only, enough to understand how scripts work</td></tr>
+      <tr><th>Assignments</th><td>Made easier for the age group</td></tr>
+      <tr><th>Big project</th><td>Adventure game</td></tr>
+      <tr><th>Number of lessons</th><td>40 (10 modules)</td></tr>
+    </table>
+    <table data-tbl="1012" class="hidden">
+      <tr><th>Group class length</th><td>90 minutes</td></tr>
+      <tr><th>Max. students per group</th><td>12</td></tr>
+      <tr><th>Programming focus</th><td>Lua in more depth, enough to write your own scripts</td></tr>
+      <tr><th>Assignments</th><td>Designed for ages 10–12</td></tr>
+      <tr><th>Big project</th><td>Adventure game (monetisation, NPCs, story)</td></tr>
+      <tr><th>Number of lessons</th><td>8 modules · 40 lessons</td></tr>
+    </table>
+    <div class="callout warn" style="margin-bottom:0"><b>Important:</b> the two lines <b>do not continue into each other</b>. Students cannot move from one line to the other.</div>
+  </div>
+
+  <div class="sec">📖 Course story</div>
+  <p class="hint">Tap a card to flip it.</p>
+  <div class="grid">
+    <div class="flip" tabindex="0"><div class="flip-in">
+      <div class="face front">🌍 Students are world savers</div>
+      <div class="face back">They save the people of Earth from global warming through connected assignments.</div>
+    </div></div>
+    <div class="flip" tabindex="0"><div class="flip-in">
+      <div class="face front">🔗 Every lesson connects</div>
+      <div class="face back">The three lessons after the first one link directly to lesson one, so students know why each task matters.</div>
+    </div></div>
+    <div class="flip" tabindex="0"><div class="flip-in">
+      <div class="face front">🎯 One topic per lesson</div>
+      <div class="face back">Each lesson focuses on one topic so tasks do not run too long and students do not get confused.</div>
+    </div></div>
+  </div>
+
+  <div class="sec">🗺️ Course path</div>
+  <p class="hint">Tap each course module to see what it covers.</p>
+  <details><summary>1 · Roblox Studio & game design</summary><div class="body">Get to know the interface, build locations, and make 3D models from Roblox Parts.</div></details>
+  <details><summary>2 · Tower of Hell</summary><div class="body">Basic Lua scripts, obstacles, physics, and changing object properties.</div></details>
+  <details><summary>3 · Racing game</summary><div class="body">Build cars, visual effects, respawns, and races with a timer.</div></details>
+  <details><summary>4 · Adventure game</summary><div class="body">Teamwork, NPCs, dialogue, currency, and a shop in the game.</div></details>
+  <details><summary>5 · Monetisation</summary><div class="body">Badges, GamePasses, paid items, and private servers.</div></details>
+  <details><summary>6 · Programming logic</summary><div class="body">Variables, functions, conditions, and loops through mini-games.</div></details>
+  <details><summary>7 · Own project</summary><div class="body">Ideas, mechanics, testing, and presenting the final game.</div></details>
+
+  <div class="sec">🎓 What students learn</div>
+  <div class="grid">
+    <div class="card" style="margin:0">🎨 Game design: developing game ideas and concepts</div>
+    <div class="card" style="margin:0">🧱 3D models and location design with Roblox Parts and Terrain</div>
+    <div class="card" style="margin:0">🧠 Lua basics: variables, functions, conditions, loops</div>
+    <div class="card" style="margin:0">🧩 Recognising different game genres</div>
+    <div class="card" style="margin:0">👾 NPCs, dialogue, and character animation</div>
+    <div class="card" style="margin:0">👥 Teamwork to build a world together</div>
+    <div class="card" style="margin:0">💰 Monetisation: badges, GamePasses, and paid items</div>
+    <div class="card" style="margin:0">📤 Publishing and presenting the game on Roblox</div>
+  </div>
+
+  <div class="sec">🎬 Course intro video</div>
+  <div class="card" style="margin:0">
+    <p style="margin:0 0 12px">▶️ Course intro video (Roblox Video.mov)</p>
+    <a class="btn" href="https://drive.google.com/file/d/15ZNkk1rkkSockNvi4ANw-UcozIoof4k6/view" target="_blank" rel="noopener">▶️ Open the intro video</a>
+  </div>
+  <div class="vnote">📝 <b>Note:</b> the display in this video may look a little different from the current back office. Focus on the intonation and the explanation, not the interface details.</div>
+
+  <!-- QUIZ 1 -->
+  <div class="card quiz" data-quiz="q1">
+    <div class="head"><h3 style="margin:0">🧩 Module 1 Quiz</h3><span class="muted" style="font-size:.85rem">5 case questions · pass with at least 4 correct</span></div>
+    <div class="q"><p>1. A parent asks whether their child, who just finished the 8–9 line, can join the 10–12 line directly because the content looks similar. What is the right answer?</p>
+      <label><input type="radio" name="q1-1"> A. Yes, because 10–12 is the next level.</label>
+      <label><input type="radio" name="q1-1" data-correct> B. No, the two lines do not continue into each other.</label>
+      <label><input type="radio" name="q1-1"> C. Yes, as long as they pass an entrance test.</label></div>
+    <div class="q"><p>2. A prospective student asks the maximum number of students per group in the 10–12 line. What is the answer?</p>
+      <label><input type="radio" name="q1-2"> A. 8 students</label>
+      <label><input type="radio" name="q1-2" data-correct> B. 12 students</label>
+      <label><input type="radio" name="q1-2"> C. 15 students</label></div>
+    <div class="q"><p>3. A parent asks what the big project is for students in the 8–9 and 10–12 lines now. What is the answer?</p>
+      <label><input type="radio" name="q1-3"> A. Detective game</label>
+      <label><input type="radio" name="q1-3" data-correct> B. Adventure game</label>
+      <label><input type="radio" name="q1-3"> C. Tower of Hell</label></div>
+    <div class="q"><p>4. A 9-year-old student asks whether they will make their own game by the end of the course. What is the right answer?</p>
+      <label><input type="radio" name="q1-4" data-correct> A. Yes, in the final module students develop their own project and present it.</label>
+      <label><input type="radio" name="q1-4"> B. No, the course only follows a template.</label>
+      <label><input type="radio" name="q1-4"> C. No, students only watch the tutor.</label></div>
+    <div class="q"><p>5. A parent is worried about why their child is learning scripts. What is the most accurate explanation?</p>
+      <label><input type="radio" name="q1-5"> A. So students can build mobile apps.</label>
+      <label><input type="radio" name="q1-5" data-correct> B. So students understand how objects work and can change them with Lua scripts.</label>
+      <label><input type="radio" name="q1-5"> C. So students become graphic design experts.</label></div>
+    <div class="navrow"><span></span><button class="btn" data-check="q1">Submit answers →</button></div>
+    <div class="qres hidden"></div>
+  </div>
+</section>
+
+<!-- ================= MODULE 2 ================= -->
+<section class="view" id="m2">
+  <div class="eyebrow">Module 2 of 3</div>
+  <h1 class="title">⚙️ Technical aspects</h1>
+  <div class="callout"><b>Goal:</b> tutors can check a student's device, understand the basic Roblox Studio tools, and explain Lua concepts.</div>
+
+  <div class="sec">💻 Student device specifications</div>
+  <p class="hint">Tap a card to see the details.</p>
+  <div class="grid">
+    <div class="flip" tabindex="0"><div class="flip-in">
+      <div class="face front">💻 Operating system</div>
+      <div class="face back">Windows 10 or newer (64-bit). macOS: 10.14 or newer for 8–9, 10.11 or newer for 10–12.</div>
+    </div></div>
+    <div class="flip" tabindex="0"><div class="flip-in">
+      <div class="face front">🧠 Processor & RAM</div>
+      <div class="face back">4-core processor, at least 1.6 GHz. At least 8 GB RAM.</div>
+    </div></div>
+    <div class="flip" tabindex="0"><div class="flip-in">
+      <div class="face front">💾 Free space</div>
+      <div class="face back">At least 10 GB of free disk space.</div>
+    </div></div>
+    <div class="flip" tabindex="0"><div class="flip-in">
+      <div class="face front">🎮 Graphics card</div>
+      <div class="face back">A dedicated graphics card under 5 years old, or a laptop with integrated graphics under 3 years old.</div>
+    </div></div>
+    <div class="flip" tabindex="0"><div class="flip-in">
+      <div class="face front">📶 Internet</div>
+      <div class="face back">8–9: 32–64 Mbps<br>10–12: 32–64 Mbps</div>
+    </div></div>
+    <div class="flip" tabindex="0"><div class="flip-in">
+      <div class="face front">🖱️ Browser & mouse</div>
+      <div class="face back">Google Chrome browser. A mouse with 2 buttons and a clickable scroll wheel.</div>
+    </div></div>
+  </div>
+
+  <div class="sec">🧰 Roblox Studio</div>
+  <div class="card">
+    <p style="margin-top:0">Roblox Studio is a free app for building locations, adding characters, and setting how the game works. On Roblox, a game is called an <i>experience</i>.</p>
+    <div class="tabs" data-group="studio">
+      <button class="on" data-tab="interface">Interface</button>
+      <button data-tab="tools">Main tools</button>
+      <button data-tab="toolbox">Toolbox</button>
+      <button data-tab="terrain">Terrain</button>
+    </div>
+    <div class="tabpanel on" data-group="studio" data-panel="interface">
+      <p>The middle area is the game world. The panels around it are used to select objects, change their size, and adjust their properties. There is also a Play button to run the game.</p>
+    </div>
+    <div class="tabpanel" data-group="studio" data-panel="tools">
+      <p><b>Select</b> chooses objects, <b>Move</b> moves them, <b>Scale</b> makes them bigger or smaller, <b>Rotate</b> turns them. All four are used in almost every lesson.</p>
+    </div>
+    <div class="tabpanel" data-group="studio" data-panel="toolbox">
+      <p>Toolbox is a library of models made by other users. Students can search, add them one by one, and then test the result.</p>
+    </div>
+    <div class="tabpanel" data-group="studio" data-panel="terrain">
+      <p>The Terrain tools shape the ground, such as hills, water, and surfaces. In this course students also use the Terrain Generator.</p>
+    </div>
+  </div>
+
+  <div class="sec">📜 Lua and Luau</div>
+  <div class="card">
+    <div class="tl">
+      <div class="it"><span class="yr">1993</span> · Lua was created in Rio de Janeiro by three researchers. The name means "moon" in Portuguese.</div>
+      <div class="it"><span class="yr">Around 2006</span> · Roblox began using Lua 5.1 so creators could build their own rules.</div>
+      <div class="it"><span class="yr">2019</span> · Luau, a version of Lua developed by Roblox, was released to developers. Luau is the scripting language used in Roblox Studio.</div>
+    </div>
+    <div class="callout" style="margin-bottom:0"><b>In class:</b> students write Luau. Its syntax is almost the same as Lua, so the concepts can be carried over to other languages later.</div>
+    <div class="src">Sources: <a href="https://create.roblox.com/docs/learn/more/luau">Roblox Creator Docs</a>, <a href="https://en.wikipedia.org/wiki/Luau_(programming_language)">Wikipedia</a>, <a href="https://github.com/luau-lang/">luau-lang</a>.</div>
+  </div>
+
+  <div class="sec">📚 Key terms in Roblox Studio</div>
+  <div class="grid">
+    <div class="card" style="margin:0"><b>Explorer</b><br><span class="muted">The panel that shows every component inside an object.</span></div>
+    <div class="card" style="margin:0"><b>Output</b><br><span class="muted">The panel where messages from scripts and errors appear.</span></div>
+    <div class="card" style="margin:0"><b>Union and Group</b><br><span class="muted">Union merges several objects into one part. Group only bundles them together.</span></div>
+    <div class="card" style="margin:0"><b>Plugin</b><br><span class="muted">An add-on that extends what Roblox Studio can do.</span></div>
+    <div class="card" style="margin:0"><b>Players</b><br><span class="muted">The service that keeps track of the players currently on the server.</span></div>
+    <div class="card" style="margin:0"><b>Monetisation</b><br><span class="muted">How players buy things in a game. Know the difference between a GamePass (bought once) and items that can be bought repeatedly.</span></div>
+  </div>
+
+  <div class="sec">🔤 Basic concepts, with examples</div>
+  <p class="hint">Tap each concept to see its code example.</p>
+  <details>
+    <summary>📦 Variables: boxes that store values</summary>
+    <div class="body">
+      <p>A variable stores a value that can change, such as the number of coins a student has collected.</p>
+      <div class="codeblk"><div class="lbl">Example · variable</div><pre><code><span class="kw">local</span> coins = 0      <span class="cm">-- create a variable</span>
+coins += 1          <span class="cm">-- add 1 to the current value</span></code></pre></div>
+    </div>
+  </details>
+  <details>
+    <summary>⚙️ Functions: a set of commands with one name</summary>
+    <div class="body">
+      <p>A function is called many times without rewriting its commands, like a recipe you follow each time you cook.</p>
+      <div class="codeblk"><div class="lbl">Example · function</div><pre><code><span class="kw">local function</span> <span class="fn">collectCoin</span>()
+    coins += 1
+<span class="kw">end</span>
+
+<span class="fn">collectCoin</span>()  <span class="cm">-- coins now goes up by 1</span></code></pre></div>
+    </div>
+  </details>
+  <details>
+    <summary>🔀 Conditions: run if the requirement is met</summary>
+    <div class="body">
+      <p>Used to check something, for example whether there are enough coins to buy an item.</p>
+      <div class="codeblk"><div class="lbl">Example · condition</div><pre><code><span class="kw">if</span> coins >= 10 <span class="kw">then</span>
+    <span class="fn">print</span>(<span class="str">"Enough to buy!"</span>)
+<span class="kw">end</span></code></pre></div>
+    </div>
+  </details>
+  <details>
+    <summary>🔁 Loops: repeat a command several times</summary>
+    <div class="body">
+      <p>Used to create many objects at once, for example a row of obstacles.</p>
+      <div class="codeblk"><div class="lbl">Example · loop</div><pre><code><span class="kw">for</span> i = 1, 5 <span class="kw">do</span>
+    <span class="fn">print</span>(<span class="str">"Obstacle #"</span> .. i)
+<span class="kw">end</span></code></pre></div>
+    </div>
+  </details>
+  <div class="callout warn"><b>Remember:</b> a script that errors shows a message in the Output panel. Learning how to read those messages is part of the material.</div>
+
+  <div class="sec">🎬 Roblox Studio setup video</div>
+  <div class="vbox">
+    <video id="setupVideo" controls preload="metadata" playsinline data-start="600" data-end="1230">
+      <source src="https://d1tngwebo1bj0u.cloudfront.net/74d01f67-84f6-47b6-80b4-e83e6050bc96_2026-11-04_15:59:33_pUXFafBLr.mp4" type="video/mp4">
+      Your browser cannot play this video.
+    </video>
+  </div>
+  <div class="vnote">▶️ <b>Segment 10:00–20:30:</b> the video starts and stops automatically at the Roblox account and Roblox Studio install section.</div>
+
+  <!-- QUIZ 2 -->
+  <div class="card quiz" data-quiz="q2">
+    <div class="head"><h3 style="margin:0">🧩 Module 2 Quiz</h3><span class="muted" style="font-size:.85rem">5 case questions · pass with at least 4 correct</span></div>
+    <div class="q"><p>1. A student uses a Mac with macOS 10.9. Can they take both course lines?</p>
+      <label><input type="radio" name="q2-1"> A. Yes, every Mac can run Roblox Studio.</label>
+      <label><input type="radio" name="q2-1" data-correct> B. No. The minimum is 10.14 for 8–9 and 10.11 for 10–12.</label>
+      <label><input type="radio" name="q2-1"> C. Yes, but only for the 8–9 line.</label></div>
+    <div class="q"><p>2. A student's laptop has 4 GB of RAM. What should the tutor say?</p>
+      <label><input type="radio" name="q2-2" data-correct> A. It does not meet the requirement, because the minimum RAM is 8 GB.</label>
+      <label><input type="radio" name="q2-2"> B. It meets the requirement, because 4 GB is enough.</label>
+      <label><input type="radio" name="q2-2"> C. It meets the requirement, as long as they use Google Chrome.</label></div>
+    <div class="q"><p>3. A student asks what Lua is. What is the most accurate answer?</p>
+      <label><input type="radio" name="q2-3"> A. An app for designing 3D models.</label>
+      <label><input type="radio" name="q2-3" data-correct> B. The scripting language Roblox uses to write game rules, and Luau is based on it.</label>
+      <label><input type="radio" name="q2-3"> C. A browser for playing games.</label></div>
+    <div class="q"><p>4. A student wants the coin count to go up each time they pick up a coin. Which concept is used?</p>
+      <label><input type="radio" name="q2-4" data-correct> A. A variable that stores the coin count, which is increased each time a coin is picked up.</label>
+      <label><input type="radio" name="q2-4"> B. A loop only, with no variable.</label>
+      <label><input type="radio" name="q2-4"> C. A Toolbox to add coins.</label></div>
+    <div class="q"><p>5. A student wants a script to run only when they have 10 or more coins. Which concept is used?</p>
+      <label><input type="radio" name="q2-5"> A. A loop</label>
+      <label><input type="radio" name="q2-5" data-correct> B. A condition (if)</label>
+      <label><input type="radio" name="q2-5"> C. A variable only</label></div>
+    <div class="navrow"><span></span><button class="btn" data-check="q2">Submit answers →</button></div>
+    <div class="qres hidden"></div>
+  </div>
+</section>
+
+<!-- ================= MODULE 3 ================= -->
+<section class="view" id="m3">
+  <div class="eyebrow">Module 3 of 3</div>
+  <h1 class="title">🚀 First lesson</h1>
+  <div class="callout"><b>Goal:</b> tutors know what happens in the first class and what to do in each part of it.</div>
+
+  <div class="sec">🗓️ First class plan</div>
+  <div class="card">
+    <p class="hint" style="margin-top:0">Choose the class length, then tap each part to see the tutor's steps.</p>
+    <div class="seg" id="planToggle">
+      <button class="on" data-plan="60">60 minutes (8–9)</button>
+      <button data-plan="90">90 minutes (10–12)</button>
+    </div>
+    <div class="bar" id="bar"></div>
+    <div class="panel" id="planPanel"></div>
+  </div>
+
+  <div class="sec">✅ Before class starts</div>
+  <div class="card check">
+    <label><input type="checkbox"> <span>Join 15 minutes before class starts</span></label>
+    <label><input type="checkbox"> <span>Send the account and Roblox Studio setup guide to the WhatsApp group and Zoom, 30 minutes before class</span></label>
+    <label><input type="checkbox"> <span>Prepare 1 backup account and record it in the table</span></label>
+    <label><input type="checkbox"> <span>Make sure tech support is ready to be contacted</span></label>
+    <label><input type="checkbox"> <span>Open the presentation in full-screen mode</span></label>
+  </div>
+
+  <div class="sec">⚠️ Common mistakes</div>
+  <p class="hint">Tap a card to see the solution.</p>
+  <div class="grid">
+    <div class="flip" tabindex="0"><div class="flip-in">
+      <div class="face front">⏱️ Introductions run too long</div>
+      <div class="face back">Limit it to 30–40 seconds per student. The whole introduction should not exceed 9 minutes.</div>
+    </div></div>
+    <div class="flip" tabindex="0"><div class="flip-in">
+      <div class="face front">🧑‍🏫 Spending too long on one student</div>
+      <div class="face back">If you cannot help quickly, hand it over to tech support and move on to the next student.</div>
+    </div></div>
+    <div class="flip" tabindex="0"><div class="flip-in">
+      <div class="face front">🎞️ Forgetting the demo at the end</div>
+      <div class="face back">Keep 3–4 minutes free. Pick 2–3 students to demo, and have the rest send screenshots to the group.</div>
+    </div></div>
+    <div class="flip" tabindex="0"><div class="flip-in">
+      <div class="face front">👨‍👩‍👧 Not involving parents</div>
+      <div class="face back">Ask a parent to help install Roblox Studio and create the account.</div>
+    </div></div>
+    <div class="flip" tabindex="0"><div class="flip-in">
+      <div class="face front">🐢 Roblox Studio is slow or freezes</div>
+      <div class="face back">Check the specs (RAM and graphics). Close other apps and restart. If it still fails, hand it over to tech support.</div>
+    </div></div>
+    <div class="flip" tabindex="0"><div class="flip-in">
+      <div class="face front">🔑 Cannot log in or create an account</div>
+      <div class="face back">Use a temporary backup account, ask a parent to help if possible.</div>
+    </div></div>
+    <div class="flip" tabindex="0"><div class="flip-in">
+      <div class="face front">📁 Project from the link will not open</div>
+      <div class="face back">Download it again, save it to the computer first, then open it from Roblox Studio. Make sure the file name is not changed.</div>
+    </div></div>
+    <div class="flip" tabindex="0"><div class="flip-in">
+      <div class="face front">🧨 Missing objects or game errors</div>
+      <div class="face back">Check the Output panel for error messages. Press Stop, then Play again. Ctrl+Z undoes the last change.</div>
+    </div></div>
+  </div>
+
+  <div class="sec">🪜 Key steps</div>
+  <p class="hint">Use the Next button to move between steps.</p>
+  <div class="card stepper" id="stepper">
+    <div class="slide on"><span class="num">STEP 1</span>
+      <h3 style="margin:10px 0 6px;font-size:1.2rem">Open a project and template</h3>
+      <p>The <b>Templates</b> tab in the left sidebar has ready-made templates. The <b>Recents</b> tab shows recently opened projects, and <b>Experiences</b> shows games that were already created.</p>
+      <figure><img src="assets/templates.png" alt="Roblox Studio start screen"><figcaption>Roblox Studio start screen. The Templates tab is in the left sidebar.</figcaption></figure>
+    </div>
+    <div class="slide"><span class="num">STEP 2</span>
+      <h3 style="margin:10px 0 6px;font-size:1.2rem">Camera controls</h3>
+      <p>Students need to be able to move the camera before they build anything.</p>
+      <div class="chips"><span class="chip">🖱️ Scroll → zoom in and out</span><span class="chip">🖱️ Hold wheel + drag → pan the camera</span><span class="chip">🖱️ Hold right click + drag → rotate the camera</span></div>
+    </div>
+    <div class="slide"><span class="num">STEP 3</span>
+      <h3 style="margin:10px 0 6px;font-size:1.2rem">Move, Scale, Rotate</h3>
+      <p>Select the object first, then use the matching tool.</p>
+      <div class="chips"><span class="chip">↔️ Move: change position</span><span class="chip">⤢ Scale: change size</span><span class="chip">⟳ Rotate: turn</span></div>
+    </div>
+    <div class="slide"><span class="num">STEP 4</span>
+      <h3 style="margin:10px 0 6px;font-size:1.2rem">Toolbox</h3>
+      <p>Toolbox is in the top-right corner. Type the object name in the search box in the left panel.</p>
+      <figure><img src="assets/toolbox.png" alt="Toolbox in Roblox Studio"><figcaption>Toolbox button in the top-right corner, search box in the left panel.</figcaption></figure>
+    </div>
+    <div class="slide"><span class="num">STEP 5</span>
+      <h3 style="margin:10px 0 6px;font-size:1.2rem">Run and stop the game</h3>
+      <p>The Play button runs the game, and Stop ends it. After adding an object, always run the game to check the result.</p>
+      <figure><img src="assets/play-stop.png" alt="Play and Stop buttons"><figcaption>Play button (blue) and Stop button (red).</figcaption></figure>
+    </div>
+    <div class="slide"><span class="num">STEP 6</span>
+      <h3 style="margin:10px 0 6px;font-size:1.2rem">Duplicate objects</h3>
+      <p>Select the object, then press <span class="kbd">Ctrl+D</span> (Windows) or <span class="kbd">⌘+D</span> (Mac). The duplicate appears in the same position, so move it with the Move tool.</p>
+    </div>
+    <div class="slide"><span class="num">STEP 7</span>
+      <h3 style="margin:10px 0 6px;font-size:1.2rem">Save and take a screenshot</h3>
+      <p><b>Save:</b> File → Save to File As. Give it a name and choose a folder.</p>
+      <p><b>Screenshot:</b> View → Screen Shot (in the Actions section). The image is saved in Pictures → Roblox. Students send this screenshot as homework.</p>
+    </div>
+    <div class="slide"><span class="num">STEP 8</span>
+      <h3 style="margin:10px 0 6px;font-size:1.2rem">Class mission and homework</h3>
+      <p>Students build a survivors' camp from the rubble on a damaged island. Anything unfinished is continued at home, then sent as a screenshot to the WhatsApp group.</p>
+    </div>
+    <div class="dots" id="dots"></div>
+    <div class="navrow">
+      <button class="btn ghost" id="prevStep">← Previous</button>
+      <button class="btn" id="nextStep">Next →</button>
+    </div>
+  </div>
+
+  <div class="sec">🎬 First lesson video</div>
+  <div class="vbox">
+    <video controls preload="metadata" playsinline>
+      <source src="https://d1tngwebo1bj0u.cloudfront.net/74d01f67-84f6-47b6-80b4-e83e6050bc96_2026-11-04_15:59:33_pUXFafBLr.mp4" type="video/mp4">
+      Your browser cannot play this video.
+    </video>
+  </div>
+  <div class="vnote">📝 <b>Note:</b> you do not need to watch the whole one-hour class. Focus on the good things the tutor does in the example, such as how they pace the introduction, check students' setup, and move between tasks.</div>
+
+  <!-- QUIZ 3 -->
+  <div class="card quiz" data-quiz="q3">
+    <div class="head"><h3 style="margin:0">🧩 Module 3 Quiz</h3><span class="muted" style="font-size:.85rem">5 case questions · pass with at least 4 correct</span></div>
+    <div class="q"><p>1. Ten minutes before class starts, some students have not installed Roblox Studio. What should the tutor do?</p>
+      <label><input type="radio" name="q3-1" data-correct> A. Help with the installation, provide a backup account if needed, and hand it over to tech support if it takes too long.</label>
+      <label><input type="radio" name="q3-1"> B. Delay the class until every student is ready.</label>
+      <label><input type="radio" name="q3-1"> C. Let students just watch.</label></div>
+    <div class="q"><p>2. The 60-minute class has been running for 15 minutes and the introduction is not finished. What is the right action?</p>
+      <label><input type="radio" name="q3-2"> A. Continue the introduction for all students until it is finished.</label>
+      <label><input type="radio" name="q3-2" data-correct> B. Shorten the introduction and start the practice. The introduction should take no more than 9 minutes.</label>
+      <label><input type="radio" name="q3-2"> C. Skip the introduction completely.</label></div>
+    <div class="q"><p>3. A student has made objects but does not know how to save the project. What are the steps?</p>
+      <label><input type="radio" name="q3-3" data-correct> A. File → Save to File As, then give it a name and choose a folder.</label>
+      <label><input type="radio" name="q3-3"> B. Edit → Undo.</label>
+      <label><input type="radio" name="q3-3"> C. View → Screen Shot.</label></div>
+    <div class="q"><p>4. A student needs a screenshot to send as homework. Where is the feature, and where is the image saved?</p>
+      <label><input type="radio" name="q3-4"> A. File → Save; the image is saved in the Downloads folder.</label>
+      <label><input type="radio" name="q3-4" data-correct> B. View → Screen Shot; the image is saved in Pictures → Roblox.</label>
+      <label><input type="radio" name="q3-4"> C. Toolbox → Screenshot; the image is saved on the Desktop.</label></div>
+    <div class="q"><p>5. A script is enabled, but the character does not move to the laboratory. What is the most appropriate first step?</p>
+      <label><input type="radio" name="q3-5"> A. Switch to an older version of Roblox Studio.</label>
+      <label><input type="radio" name="q3-5"> B. Delete the whole map and rebuild it from the start.</label>
+      <label><input type="radio" name="q3-5" data-correct> C. Check whether the script is enabled and read the error messages in the Output panel.</label></div>
+    <div class="navrow"><span></span><button class="btn" data-check="q3">Submit answers →</button></div>
+    <div class="qres hidden"></div>
+  </div>
+</section>
+
+<!-- ================= DST ================= -->
+<section class="view" id="dst">
+  <div class="eyebrow">Evaluation</div>
+  <h1 class="title">🧪 DST Card · Test Assignment</h1>
+  <div class="callout"><b>Goal:</b> tutors complete this test assignment and submit the results as part of the selection process.</div>
+
+  <div class="sec">📋 Before you start</div>
+  <div class="card check">
+    <label><input type="checkbox"> <span>Roblox Studio is installed and you are logged in with your account</span></label>
+    <label><input type="checkbox"> <span>You have read all the steps below before starting</span></label>
+    <div style="margin-top:14px"><a class="btn" href="https://drive.google.com/file/d/1j60guykDj4xqN5YN7_8ZOzigHojFmwdB/view?usp=sharing" target="_blank" rel="noopener">⬇️ Download the example project</a></div>
+  </div>
+
+  <div class="sec">🧱 Stage 1 · Assignment 1: Build</div>
+  <div class="card">
+    <p class="hint" style="margin-top:0">Each step has an example image on the right.</p>
+    <div class="dst-step">
+      <div><span class="num">1</span><p><b>Download and open the project</b><br>Download the project using the link above, then open it in Roblox Studio.</p></div>
+      <div></div>
+    </div>
+    <div class="dst-step">
+      <div><span class="num">2</span><p><b>Explore the game world</b><br>Look around the game world first. Then create a small arc from <b>Mud</b> material.</p></div>
+      <div><img src="assets/dst-mud-arc.jpg" alt="Example arc made from Mud"><div class="ex">Example: arc made from Mud</div></div>
+    </div>
+    <div class="dst-step">
+      <div><span class="num">3</span><p><b>Second arc</b><br>Create one more arc, this time from <b>Roblox Parts</b>.</p></div>
+      <div><img src="assets/dst-parts-arc.jpg" alt="Example arc made from Roblox Parts"><div class="ex">Example: arc made from Roblox Parts</div></div>
+    </div>
+    <div class="dst-step">
+      <div><span class="num">4</span><p><b>Toolbox</b><br>Build a small toolbox from Roblox Parts, then change its material to <b>Wood</b>.</p></div>
+      <div><img src="assets/dst-toolbox.jpg" alt="Example toolbox with wood material"><div class="ex">Example: toolbox with Wood material</div></div>
+    </div>
+    <div class="dst-step">
+      <div><span class="num">5</span><p><b>Terrain bump</b><br>Create a flat terrain bump. Do not add deep pits or tall mountains.</p></div>
+      <div><img src="assets/dst-terrain.jpg" alt="Example flat terrain bump"><div class="ex">Example: flat terrain bump</div></div>
+    </div>
+  </div>
+
+  <div class="sec">🪙 Stage 1 · Assignment 2: Fix and animate</div>
+  <div class="card">
+    <div class="dst-step">
+      <div><span class="num">1</span><p><b>Fix two script errors</b></p>
+        <p><b>1.1</b> When a player picks up a coin, the coin count does not go up.<br><b>1.2</b> When a player buys a speed boost, its price is not deducted from the coin balance.</p>
+        <p>Your task: fix both errors.</p>
+      </div>
+      <div><img src="assets/dst-shop.jpg" alt="Speed boost shop priced at 3 coins"><div class="ex">Example: speed boost shop priced at 3 coins</div></div>
+    </div>
+    <div class="dst-step">
+      <div><span class="num">2</span><p><b>Coin animation</b><br>Make the coin spin around its own axis.</p></div>
+      <div><img src="assets/dst-coin-spin.jpg" alt="Example of a spinning coin"><div class="ex">Example: coin spinning on its axis</div></div>
+    </div>
+    <div class="dst-step">
+      <div><span class="num">3</span><p><b>Moving platform</b><br>Create a platform that moves between two islands using <b>TweenService</b>.</p></div>
+      <div><img src="assets/dst-platform.jpg" alt="Example of a platform moving between two islands"><div class="ex">Example: platform moving between two islands</div></div>
+    </div>
+    <div class="dst-note">The source document says "TweenScript". The correct name in Roblox is <b>TweenService</b>.</div>
+  </div>
+
+  <div class="sec">📤 Stage 2 · Test and submission</div>
+  <div class="card check">
+    <p style="margin-top:0">After Assignments 1 and 2 are done, take the test and submit your work.</p>
+    <label><input type="checkbox"> <span>Take the test through the Google Form</span></label>
+    <label><input type="checkbox"> <span>Enter your full name</span></label>
+    <label><input type="checkbox"> <span>Paste the project archive link (the project file you worked on)</span></label>
+    <label><input type="checkbox"> <span>Paste the link to the game you published on Roblox</span></label>
+    <label><input type="checkbox"> <span>Paste the link to the video showing your work</span></label>
+    <div class="callout warn" style="margin-top:12px;margin-bottom:0"><b>The form requires the 4 fields above.</b> Make sure the game is published before you send the link. The passing score is at least 9 out of 12 questions.</div>
+    <div style="margin-top:14px"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLScmA9PHVzQYqkLDyvBseSnd-hB-beFxv_mwAYxejVCmkpG7fA/viewform?usp=sf_link" target="_blank" rel="noopener">📝 Open the test (Google Form)</a></div>
+  </div>
+</section>
+
+</main>
+
+<script>
+(function () {
+  var KEY = 'rbx-training-v4-progress';
+  var progress = { q1: false, q2: false, q3: false };
+  try {
+    var saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (saved) progress = Object.assign(progress, saved);
+  } catch (e) { /* localStorage unavailable: progress is kept for this session only */ }
+  function saveProgress() { try { localStorage.setItem(KEY, JSON.stringify(progress)); } catch (e) {} }
+
+  var QUIZ_NAME = { q1: 'Module 2', q2: 'Module 3', q3: 'DST Card' };
+  var VIEW_NAME = { m1: 'Module 1', m2: 'Module 2', m3: 'Module 3', dst: 'DST Card' };
+  var PASS = 4;
+  var NEXT_VIEW = { q1: 'm2', q2: 'm3', q3: 'dst' };
+
+  // ---------- Navigation ----------
+  var backBtn = document.getElementById('backBtn');
+  function showView(id) {
+    document.querySelectorAll('.view').forEach(function (v) { v.classList.toggle('active', v.id === id); });
+    backBtn.classList.toggle('hidden', id === 'hub');
+    window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
+  }
+  backBtn.addEventListener('click', function () { showView('hub'); });
+
+  document.querySelectorAll('[data-go]').forEach(function (b) {
+    b.addEventListener('click', function () { if (!b.disabled) showView(b.getAttribute('data-go')); });
+  });
+
+  // ---------- Gates ----------
+  function applyGates() {
+    document.querySelectorAll('.hub button[data-go]').forEach(function (b) {
+      var gate = b.getAttribute('data-gate');
+      var open = !gate || progress[gate];
+      b.disabled = !open;
+      var st = b.querySelector('.st');
+      var key = b.getAttribute('data-go');
+      if (!open) {
+        var prev = { m2: 'q1', m3: 'q2', dst: 'q3' }[key];
+        st.textContent = '🔒 Pass the Module ' + (prev === 'q1' ? '1' : prev === 'q2' ? '2' : '3') + ' quiz';
+        st.classList.add('lock'); st.classList.remove('done');
+      } else if (gate && progress[gate] && key !== 'dst') {
+        st.textContent = 'Start →'; st.classList.remove('lock'); st.classList.remove('done');
+      } else if (key === 'dst' && progress.q3) {
+        st.textContent = 'Start →'; st.classList.remove('lock');
+      } else {
+        st.textContent = 'Start →'; st.classList.remove('lock', 'done');
+      }
+    });
+  }
+
+  // ---------- Quiz ----------
+  document.querySelectorAll('[data-check]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var qid = btn.getAttribute('data-check');
+      var box = document.querySelector('.quiz[data-quiz="' + qid + '"]');
+      var score = 0;
+      box.querySelectorAll('.q').forEach(function (q) {
+        var picked = null;
+        q.querySelectorAll('input[type="radio"]').forEach(function (inp) { if (inp.checked) picked = inp; });
+        if (picked && picked.hasAttribute('data-correct')) score++;
+        q.querySelectorAll('label').forEach(function (l) { l.classList.remove('right', 'wrong'); });
+        q.querySelectorAll('label').forEach(function (l) {
+          var inp = l.querySelector('input');
+          if (inp.hasAttribute('data-correct')) l.classList.add('right');
+          else if (inp === picked) l.classList.add('wrong');
+        });
+      });
+      var res = box.querySelector('.qres');
+      res.classList.remove('hidden', 'pass', 'fail');
+      if (score >= PASS) {
+        progress[qid] = true; saveProgress(); applyGates();
+        res.classList.add('pass');
+        res.innerHTML = '';
+        var msgEl = document.createElement('div');
+        msgEl.textContent = 'Score ' + score + '/5. Passed! ' + QUIZ_NAME[qid] + ' is now unlocked.';
+        res.appendChild(msgEl);
+        var nextBtn = document.createElement('button');
+        nextBtn.className = 'btn';
+        nextBtn.style.marginTop = '12px';
+        nextBtn.textContent = 'Continue to ' + QUIZ_NAME[qid] + ' →';
+        nextBtn.addEventListener('click', function () { showView(NEXT_VIEW[qid]); });
+        res.appendChild(nextBtn);
+      } else {
+        res.classList.add('fail');
+        res.textContent = 'Score ' + score + '/5. You need at least 4 out of 5 to unlock ' + QUIZ_NAME[qid] + '. Correct answers are marked green; try again.';
+      }
+    });
+  });
+
+  // ---------- Flip cards ----------
+  document.querySelectorAll('.flip').forEach(function (f) {
+    function toggle() { f.classList.toggle('open'); }
+    f.addEventListener('click', toggle);
+    f.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+  });
+
+  // ---------- Age line ----------
+  document.querySelectorAll('#lineToggle button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var line = b.getAttribute('data-line');
+      document.querySelectorAll('#lineToggle button').forEach(function (x) { x.classList.toggle('on', x === b); });
+      document.querySelectorAll('table[data-tbl]').forEach(function (t) {
+        t.classList.toggle('hidden', t.getAttribute('data-tbl') !== line);
+      });
+    });
+  });
+
+  // ---------- Roblox Studio tabs ----------
+  document.querySelectorAll('.tabs').forEach(function (group) {
+    var g = group.getAttribute('data-group');
+    group.querySelectorAll('button[data-tab]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        group.querySelectorAll('button[data-tab]').forEach(function (x) { x.classList.toggle('on', x === b); });
+        document.querySelectorAll('.tabpanel[data-group="' + g + '"]').forEach(function (p) {
+          p.classList.toggle('on', p.getAttribute('data-panel') === b.getAttribute('data-tab'));
+        });
+      });
+    });
+  });
+
+  // ---------- Checklist ----------
+  document.querySelectorAll('.check label').forEach(function (l) {
+    var cb = l.querySelector('input');
+    if (!cb) return;
+    cb.addEventListener('change', function () { var s = l.querySelector('span'); if (s) s.classList.toggle('checked', cb.checked); });
+  });
+
+  // ---------- Setup video segment ----------
+  // Starts at data-start and stops at data-end (in seconds). data-end="0" means play to the end.
+  // TODO: set the real start/end seconds for the relevant section.
+  var segVideo = document.getElementById('setupVideo');
+  if (segVideo) {
+    var segStart = parseFloat(segVideo.getAttribute('data-start')) || 0;
+    var segEnd = parseFloat(segVideo.getAttribute('data-end')) || 0;
+    segVideo.addEventListener('loadedmetadata', function () {
+      if (segStart > 0) segVideo.currentTime = segStart;
+    });
+    segVideo.addEventListener('timeupdate', function () {
+      if (segEnd > 0 && segVideo.currentTime >= segEnd) {
+        segVideo.pause();
+        segVideo.currentTime = segStart;
+      }
+    });
+  }
+
+  // ---------- Class plan ----------
+  var plans = {
+    '60': {
+      total: 60,
+      parts: [
+        { name: 'Introduction', min: 23, color: '#c8ff3a', items: [
+          ['2\'', 'Greet and check the install', 'Say hello and ask students to share their screen to confirm Roblox Studio is installed. No one-on-one help yet.'],
+          ['2\'', 'Create accounts and install', 'Send the Roblox download and sign-up link. Students who cannot sign up can use a backup account.'],
+          ['9\'', 'Student introductions', 'Ask for their name, favourite game or cartoon, and "if you had a super-tool, what would it do?". Maximum 1 minute per student.'],
+          ['1\'', 'Course goal', 'Explain the end result: students make their own game and release it on Roblox.'],
+          ['2\'', 'Get to know Roblox and Studio', 'Roblox is a platform for playing and making games. Roblox Studio is the tool used to make them.'],
+          ['3\'', 'Quick reaction check', 'Show the reaction buttons in Classroom (👍 and 🤔), then invite students to try them.'],
+          ['2\'', 'Class agreement', 'Read out three class rules, then ask students to add their own rules.'],
+          ['2\'', 'Guess the picture', 'Show a picture. Students send 👍 if the statement is true or 🤔 if it is false.']
+        ]},
+        { name: 'Theory & practice', min: 24, color: '#7d5cff', items: [
+          ['1\'', 'Look at example games', 'Show two Roblox game images. Everything was made in Roblox Studio. Students just watch.'],
+          ['6\'', 'Theory: opening a project', 'Show how to open a project and use Move, Scale, and Rotate. Do not let theory run past 6 minutes.'],
+          ['15\'', 'Practice: survivors\' camp', 'Students build a camp from rubble on an island. Help anyone who falls behind. Ask students who have problems to share their screen.'],
+          ['2\'', 'Save the project', 'File → Save to File As. Give it a name and choose a folder.']
+        ]},
+        { name: 'Reflection', min: 13, color: '#ff3d8a', items: [
+          ['10\'', 'Quiz and reflection', 'Open the quiz in Teacher-led mode, send the link in Classroom, and ask students to enter their name. Then briefly discuss the results.'],
+          ['1\'', 'Homework', 'Students continue building the remaining objects at home.'],
+          ['1\'', 'Invite to the WhatsApp group', 'Send the group link from the back office via Classroom. Students without WhatsApp can ask a parent to join.'],
+          ['1\'', 'Next lesson', 'Mention that the next class covers the Toolbox and decorating the second island.']
+        ]}
+      ]
+    },
+    '90': {
+      total: 90,
+      parts: [
+        { name: 'Introduction & install', min: 15, color: '#c8ff3a', items: [
+          ['5\'', 'Greet and introduce yourself', 'A short introduction, about 30–40 seconds per student.'],
+          ['5\'', 'Install Roblox Studio', 'Guide the installation and sign-up. Ask a parent to help if needed.'],
+          ['5\'', 'Course goal', 'Explain the end result and the course path.']
+        ]},
+        { name: 'Theory', min: 10, color: '#ffd23a', items: [
+          ['5\'', 'Roblox Studio interface', 'Show New, My Games, and Recent. Teach the camera controls.'],
+          ['5\'', 'Roblox and Roblox Studio', 'Explain the difference between the platform for playing and the tool for making games.']
+        ]},
+        { name: 'Practice', min: 15, color: '#7d5cff', items: [
+          ['10\'', 'Build objects from the example', 'Use Move, Scale, and Rotate. Help students who fall behind.'],
+          ['5\'', 'Duplicate and rearrange', 'Ctrl+D or ⌘+D, then move the duplicate with Move.']
+        ]},
+        { name: 'Break', min: 5, color: '#8ba592', items: [
+          ['5\'', 'Break', 'Students who have not finished installing are still helped by tech support during the break.']
+        ]},
+        { name: 'Toolbox', min: 25, color: '#3bd1ff', items: [
+          ['10\'', 'Find models', 'Use the search box, add models one by one, then test the result.'],
+          ['15\'', 'Build a location', 'Build a location such as a park, a town, or a base, following the example. Anything unfinished becomes homework.']
+        ]},
+        { name: 'Save & screenshot', min: 10, color: '#ffb020', items: [
+          ['5\'', 'Save the project', 'File → Save to File As.'],
+          ['5\'', 'Screenshot', 'View → Screen Shot. The image is saved in Pictures → Roblox.']
+        ]},
+        { name: 'Reflection', min: 10, color: '#ff3d8a', items: [
+          ['5\'', 'Summary and demo', 'Pick 2–3 students to demo. The rest send screenshots to the group.'],
+          ['5\'', 'WhatsApp group and homework', 'Invite students to join and explain the homework.']
+        ]}
+      ]
+    }
+  };
+
+  var currentPlan = '60';
+  var selectedPart = 0;
+
+  function renderPlan(key) {
+    currentPlan = key;
+    selectedPart = 0;
+    document.querySelectorAll('#planToggle button').forEach(function (b) {
+      b.classList.toggle('on', b.getAttribute('data-plan') === key);
+    });
+    drawBar();
+  }
+
+  function drawBar() {
+    var plan = plans[currentPlan];
+    var bar = document.getElementById('bar');
+    bar.innerHTML = '';
+    plan.parts.forEach(function (part, i) {
+      var b = document.createElement('button');
+      b.style.width = (part.min / plan.total * 100) + '%';
+      b.style.background = part.color;
+      b.title = part.name + ' · ' + part.min + ' min';
+      b.textContent = part.min >= 10 ? (part.name + ' ' + part.min + '\'') : (part.min + '\'');
+      if (i === selectedPart) b.classList.add('sel');
+      b.addEventListener('click', function () { selectedPart = i; drawBar(); });
+      bar.appendChild(b);
+    });
+    drawPanel();
+  }
+
+  function drawPanel() {
+    var plan = plans[currentPlan];
+    var part = plan.parts[selectedPart];
+    var html = '<b>' + part.name + '</b> · ' + part.min + ' min<ul>';
+    part.items.forEach(function (it) {
+      html += '<li><span class="t">' + it[0] + '</span> <b>' + it[1] + '</b> — ' + it[2] + '</li>';
+    });
+    html += '</ul>';
+    document.getElementById('planPanel').innerHTML = html;
+  }
+
+  document.querySelectorAll('#planToggle button').forEach(function (b) {
+    b.addEventListener('click', function () { renderPlan(b.getAttribute('data-plan')); });
+  });
+  renderPlan('60');
+
+  // ---------- Stepper ----------
+  var slides = document.querySelectorAll('#stepper .slide');
+  var dots = document.getElementById('dots');
+  var idx = 0;
+  slides.forEach(function (_, i) {
+    var d = document.createElement('span');
+    d.addEventListener('click', function () { goStep(i); });
+    dots.appendChild(d);
+  });
+  function goStep(i) {
+    idx = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach(function (s, k) { s.classList.toggle('on', k === idx); });
+    dots.querySelectorAll('span').forEach(function (d, k) { d.classList.toggle('on', k === idx); });
+    document.getElementById('prevStep').disabled = idx === 0;
+    document.getElementById('nextStep').disabled = idx === slides.length - 1;
+  }
+  document.getElementById('prevStep').addEventListener('click', function () { goStep(idx - 1); });
+  document.getElementById('nextStep').addEventListener('click', function () { goStep(idx + 1); });
+  goStep(0);
+
+  // ---------- Init ----------
+  applyGates();
+  showView('hub');
+})();
+</script>
+</body>
+</html>
